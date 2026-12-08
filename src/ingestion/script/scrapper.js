@@ -1,7 +1,19 @@
 //imports
 require("dotenv").config(); //inject env variable for access-token
-const seeds = require("./seeds.json");
 const fs = require("fs"); //file writing object
+const path = require("path");
+
+//path configuration for corpus generation on respective directory
+const BASE_KB_DIR = path.join(__dirname, "..", "..", "..", "knowledge_base");
+const seeds = require(path.join(BASE_KB_DIR, "seeds.json"));
+
+// Mapa entre el código ISO en seeds.json y el nombre de la carpeta
+const COUNTRY_FOLDERS = {
+  CN: "china",
+  IR: "iran",
+  GB: "uk",
+  US: "us",
+};
 
 //fetches wikipedia api article and returns the wikipedia object
 //data.pages.extract
@@ -180,7 +192,28 @@ const mainFunction = async (seed) => {
         text: chunk,
       };
 
-      fs.appendFileSync("corpus.jsonl", JSON.stringify(record) + "\n", "utf8");
+      //define path
+      /*
+      const COUNTRY_FOLDERS = {
+          CN: "china",
+          IR: "iran",
+          GB: "uk",
+          US: "us",
+        };
+       */
+      const countryName = COUNTRY_FOLDERS[seed.country];
+      if (!countryName) {
+        console.warn(`Unknown country code: ${seed.country}`);
+        return;
+      }
+
+      const outputFilePath = path.join(
+        BASE_KB_DIR,
+        countryName,
+        "corpus.jsonl",
+      );
+
+      fs.appendFileSync(outputFilePath, JSON.stringify(record) + "\n", "utf8");
       chunkCounter++;
     }
   }
@@ -191,7 +224,13 @@ const mainFunction = async (seed) => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const run = async () => {
-  fs.writeFileSync("corpus.jsonl", "");
+  //reset all of the files of the folders so that information
+  //does not duplicate with the one of past articles
+  for (const folder of Object.values(COUNTRY_FOLDERS)) {
+    const dirPath = path.join(BASE_KB_DIR, folder);
+    fs.mkdirSync(dirPath, { recursive: true }); // ensures the folder exists
+    fs.writeFileSync(path.join(dirPath, "corpus.jsonl"), "", "utf8");
+  }
 
   for (const seed of seeds) {
     await mainFunction(seed);
