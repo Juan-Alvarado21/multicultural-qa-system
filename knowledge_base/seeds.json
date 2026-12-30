@@ -1,0 +1,1365 @@
+[
+  { "country": "CN", "topic": "food_and_drink", "title": "Chinese cuisine" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Chinese tea" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Baijiu" },
+  {
+    "country": "CN",
+    "topic": "food_and_drink",
+    "title": "Street food in China"
+  },
+  { "country": "CN", "topic": "food_and_drink", "title": "Chinese snacks" },
+  {
+    "country": "CN",
+    "topic": "food_and_drink",
+    "title": "List of Chinese dishes"
+  },
+  {
+    "country": "CN",
+    "topic": "food_and_drink",
+    "title": "Chinese alcoholic drinks"
+  },
+  { "country": "CN", "topic": "food_and_drink", "title": "Dim sum" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Luckin Coffee" },
+  { "country": "CN", "topic": "food_and_drink", "title": "KFC in China" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Congee" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Youtiao" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Hot pot" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Peking duck" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Jiaozi" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Soy sauce" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Tofu" },
+  { "country": "CN", "topic": "food_and_drink", "title": "Tsingtao Brewery" },
+
+  { "country": "CN", "topic": "sports_and_leisure", "title": "Sport in China" },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "China at the Olympics"
+  },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Table tennis in China"
+  },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Basketball in China"
+  },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Football in China"
+  },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Chinese martial arts"
+  },
+  { "country": "CN", "topic": "sports_and_leisure", "title": "Mahjong" },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Square dancing (China)"
+  },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Esports in China"
+  },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Badminton in China"
+  },
+  { "country": "CN", "topic": "sports_and_leisure", "title": "Xiangqi" },
+  { "country": "CN", "topic": "sports_and_leisure", "title": "Go (game)" },
+  { "country": "CN", "topic": "sports_and_leisure", "title": "Tai chi" },
+  { "country": "CN", "topic": "sports_and_leisure", "title": "Yao Ming" },
+  { "country": "CN", "topic": "sports_and_leisure", "title": "Li Na" },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Chinese Super League"
+  },
+  {
+    "country": "CN",
+    "topic": "sports_and_leisure",
+    "title": "Beijing National Stadium"
+  },
+
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Public holidays in China"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Chinese New Year"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Mid-Autumn Festival"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Qixi Festival"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Chinese wedding"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Chinese funeral"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Religion in China"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Red envelope"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Dragon Boat Festival"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Qingming Festival"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Lantern Festival"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Double Ninth Festival"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Singles' Day"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Chinese zodiac"
+  },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Tea culture"
+  },
+  { "country": "CN", "topic": "holidays_and_traditions", "title": "Mooncake" },
+  {
+    "country": "CN",
+    "topic": "holidays_and_traditions",
+    "title": "Chinese folk religion"
+  },
+
+  { "country": "CN", "topic": "education", "title": "Education in China" },
+  { "country": "CN", "topic": "education", "title": "Gaokao" },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "Higher education in China"
+  },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "School uniforms in China"
+  },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "Primary education in China"
+  },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "Secondary education in China"
+  },
+  { "country": "CN", "topic": "education", "title": "C9 League" },
+  { "country": "CN", "topic": "education", "title": "Tsinghua University" },
+  { "country": "CN", "topic": "education", "title": "Peking University" },
+  { "country": "CN", "topic": "education", "title": "Imperial examination" },
+  { "country": "CN", "topic": "education", "title": "Zhongkao" },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "Academic grading in China"
+  },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "Vocational education in China"
+  },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "International schools in China"
+  },
+  {
+    "country": "CN",
+    "topic": "education",
+    "title": "Double First-Class Construction"
+  },
+
+  { "country": "CN", "topic": "work_and_economy", "title": "Economy of China" },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "996 working hour system"
+  },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "Retirement in China"
+  },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "High-speed rail in China"
+  },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "Transport in China"
+  },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "Agriculture in China"
+  },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "E-commerce in China"
+  },
+  { "country": "CN", "topic": "work_and_economy", "title": "Alibaba Group" },
+  { "country": "CN", "topic": "work_and_economy", "title": "Tencent" },
+  { "country": "CN", "topic": "work_and_economy", "title": "Huawei" },
+  { "country": "CN", "topic": "work_and_economy", "title": "BYD Company" },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "Mining industry of China"
+  },
+  { "country": "CN", "topic": "work_and_economy", "title": "Energy in China" },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "Manufacturing in China"
+  },
+  {
+    "country": "CN",
+    "topic": "work_and_economy",
+    "title": "Labour law in China"
+  },
+  { "country": "CN", "topic": "work_and_economy", "title": "WeChat" },
+
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Culture of China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Demographics of China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Music of China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Traditional Chinese musical instruments"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Cinema of China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Tourism in China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "List of busiest airports in China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Great Wall of China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Forbidden City"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Terracotta Army"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Beijing Capital International Airport"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Shanghai Pudong International Airport"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Television in China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Chinese literature"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Healthcare in China"
+  },
+  {
+    "country": "CN",
+    "topic": "culture_and_daily_life",
+    "title": "Chinese family name"
+  },
+  { "country": "CN", "topic": "culture_and_daily_life", "title": "Hukou" },
+
+  { "country": "IR", "topic": "food_and_drink", "title": "Iranian cuisine" },
+  {
+    "country": "IR",
+    "topic": "food_and_drink",
+    "title": "Iranian tea culture"
+  },
+  {
+    "country": "IR",
+    "topic": "food_and_drink",
+    "title": "List of Iranian dishes"
+  },
+  { "country": "IR", "topic": "food_and_drink", "title": "Sangak" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Barbari bread" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Fast food in Iran" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Doogh" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Iranian sweets" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Ramadan" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Chelow kabab" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Ghormeh sabzi" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Fesenjān" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Tahdig" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Lavash" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Taftan (bread)" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Sharbat" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Saffron" },
+  { "country": "IR", "topic": "food_and_drink", "title": "Gaz (candy)" },
+
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Sport in Iran" },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Iran at the Olympics"
+  },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Football in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Wrestling in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Volleyball in Iran"
+  },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Backgammon" },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Hokm" },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Skiing in Iran" },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Azadi Stadium" },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Varzesh-e Bastani"
+  },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Persian Gulf Pro League"
+  },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Iran national football team"
+  },
+  {
+    "country": "IR",
+    "topic": "sports_and_leisure",
+    "title": "Weightlifting in Iran"
+  },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Ali Daei" },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Dizin" },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Laleh Park" },
+  { "country": "IR", "topic": "sports_and_leisure", "title": "Mellat Park" },
+
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Public holidays in Iran"
+  },
+  { "country": "IR", "topic": "holidays_and_traditions", "title": "Nowruz" },
+  { "country": "IR", "topic": "holidays_and_traditions", "title": "Haft-sin" },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Yaldā Night"
+  },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Persian wedding"
+  },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Islamic funeral"
+  },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Religion in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Sepandārmazgān"
+  },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Chaharshanbe Suri"
+  },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Sizdah Be-dar"
+  },
+  { "country": "IR", "topic": "holidays_and_traditions", "title": "Ashura" },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Eid al-Fitr"
+  },
+  {
+    "country": "IR",
+    "topic": "holidays_and_traditions",
+    "title": "Eid al-Adha"
+  },
+  { "country": "IR", "topic": "holidays_and_traditions", "title": "Ta'zieh" },
+  { "country": "IR", "topic": "holidays_and_traditions", "title": "Mehregan" },
+  { "country": "IR", "topic": "holidays_and_traditions", "title": "Tirgan" },
+  { "country": "IR", "topic": "holidays_and_traditions", "title": "Sadeh" },
+
+  { "country": "IR", "topic": "education", "title": "Education in Iran" },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Iranian University Entrance Exam"
+  },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Higher education in Iran"
+  },
+  { "country": "IR", "topic": "education", "title": "University of Tehran" },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Sharif University of Technology"
+  },
+  { "country": "IR", "topic": "education", "title": "Islamic Azad University" },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Amirkabir University of Technology"
+  },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Iran University of Science and Technology"
+  },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Tarbiat Modares University"
+  },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Shahid Beheshti University"
+  },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Ferdowsi University of Mashhad"
+  },
+  { "country": "IR", "topic": "education", "title": "Shiraz University" },
+  { "country": "IR", "topic": "education", "title": "Academy of Gundishapur" },
+  { "country": "IR", "topic": "education", "title": "Nizamiyya" },
+  {
+    "country": "IR",
+    "topic": "education",
+    "title": "Ministry of Education (Iran)"
+  },
+
+  { "country": "IR", "topic": "work_and_economy", "title": "Economy of Iran" },
+  {
+    "country": "IR",
+    "topic": "work_and_economy",
+    "title": "Petroleum industry in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "work_and_economy",
+    "title": "Agriculture in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "work_and_economy",
+    "title": "Transport in Iran"
+  },
+  { "country": "IR", "topic": "work_and_economy", "title": "Digikala" },
+  { "country": "IR", "topic": "work_and_economy", "title": "Iran Khodro" },
+  {
+    "country": "IR",
+    "topic": "work_and_economy",
+    "title": "Labour law in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "work_and_economy",
+    "title": "National Iranian Oil Company"
+  },
+  { "country": "IR", "topic": "work_and_economy", "title": "SAIPA" },
+  { "country": "IR", "topic": "work_and_economy", "title": "Snapp!" },
+  { "country": "IR", "topic": "work_and_economy", "title": "Mining in Iran" },
+  { "country": "IR", "topic": "work_and_economy", "title": "Energy in Iran" },
+  {
+    "country": "IR",
+    "topic": "work_and_economy",
+    "title": "Tehran Stock Exchange"
+  },
+  {
+    "country": "IR",
+    "topic": "work_and_economy",
+    "title": "Islamic Republic of Iran Railways"
+  },
+  { "country": "IR", "topic": "work_and_economy", "title": "Fishing in Iran" },
+  { "country": "IR", "topic": "work_and_economy", "title": "Iranian rial" },
+
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Culture of Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Demographics of Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Music of Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Persian traditional music"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Cinema of Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Fajr International Film Festival"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Tourism in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Imam Khomeini International Airport"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Mehrabad International Airport"
+  },
+  { "country": "IR", "topic": "culture_and_daily_life", "title": "Persepolis" },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Naqsh-e Jahan Square"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Azadi Tower"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Golestan Palace"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Persian literature"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Persian carpet"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Television in Iran"
+  },
+  {
+    "country": "IR",
+    "topic": "culture_and_daily_life",
+    "title": "Tehran Metro"
+  },
+
+  { "country": "GB", "topic": "food_and_drink", "title": "British cuisine" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Sunday roast" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Fish and chips" },
+  {
+    "country": "GB",
+    "topic": "food_and_drink",
+    "title": "Tea in the United Kingdom"
+  },
+  { "country": "GB", "topic": "food_and_drink", "title": "Pub" },
+  { "country": "GB", "topic": "food_and_drink", "title": "British snacks" },
+  {
+    "country": "GB",
+    "topic": "food_and_drink",
+    "title": "Fast food in the United Kingdom"
+  },
+  { "country": "GB", "topic": "food_and_drink", "title": "Cadbury" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Costa Coffee" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Marmite" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Full breakfast" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Afternoon tea" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Cornish pasty" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Shepherd's pie" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Yorkshire pudding" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Scotch whisky" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Greggs" },
+  { "country": "GB", "topic": "food_and_drink", "title": "Bangers and mash" },
+
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Sport in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Football in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Cricket in England"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Rugby union in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Great Britain at the Olympics"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Wembley Stadium"
+  },
+  { "country": "GB", "topic": "sports_and_leisure", "title": "Lawn bowls" },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Glastonbury Festival"
+  },
+  { "country": "GB", "topic": "sports_and_leisure", "title": "Premier League" },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "The Championships, Wimbledon"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Horse racing in Great Britain"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Golf in Scotland"
+  },
+  { "country": "GB", "topic": "sports_and_leisure", "title": "Snooker" },
+  { "country": "GB", "topic": "sports_and_leisure", "title": "Darts" },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Hyde Park, London"
+  },
+  {
+    "country": "GB",
+    "topic": "sports_and_leisure",
+    "title": "Royal Parks of London"
+  },
+  { "country": "GB", "topic": "sports_and_leisure", "title": "BBC" },
+
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Public holidays in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Christmas in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Bonfire Night"
+  },
+  { "country": "GB", "topic": "holidays_and_traditions", "title": "Easter" },
+  { "country": "GB", "topic": "holidays_and_traditions", "title": "Halloween" },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Marriage in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Religion in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Boxing Day"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Remembrance Day"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Burns supper"
+  },
+  { "country": "GB", "topic": "holidays_and_traditions", "title": "Hogmanay" },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Trooping the Colour"
+  },
+  { "country": "GB", "topic": "holidays_and_traditions", "title": "May Day" },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Pancake Day"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "Church of England"
+  },
+  {
+    "country": "GB",
+    "topic": "holidays_and_traditions",
+    "title": "British royal family"
+  },
+
+  {
+    "country": "GB",
+    "topic": "education",
+    "title": "Education in the United Kingdom"
+  },
+  { "country": "GB", "topic": "education", "title": "Education in England" },
+  { "country": "GB", "topic": "education", "title": "GCSE" },
+  { "country": "GB", "topic": "education", "title": "A-level" },
+  {
+    "country": "GB",
+    "topic": "education",
+    "title": "School uniform in England"
+  },
+  {
+    "country": "GB",
+    "topic": "education",
+    "title": "Tuition fees in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "education",
+    "title": "Higher education in the United Kingdom"
+  },
+  { "country": "GB", "topic": "education", "title": "Education in Scotland" },
+  {
+    "country": "GB",
+    "topic": "education",
+    "title": "National Curriculum for England"
+  },
+  { "country": "GB", "topic": "education", "title": "University of Oxford" },
+  { "country": "GB", "topic": "education", "title": "University of Cambridge" },
+  { "country": "GB", "topic": "education", "title": "Russell Group" },
+  { "country": "GB", "topic": "education", "title": "Grammar school" },
+  {
+    "country": "GB",
+    "topic": "education",
+    "title": "Independent school (United Kingdom)"
+  },
+  { "country": "GB", "topic": "education", "title": "Sixth form" },
+  { "country": "GB", "topic": "education", "title": "UCAS" },
+
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "Economy of the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "Working time in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "State Pension (United Kingdom)"
+  },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "Maternity leave in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "Rail transport in Great Britain"
+  },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "Agriculture in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "National Minimum Wage Act 1998"
+  },
+  { "country": "GB", "topic": "work_and_economy", "title": "Tesco" },
+  { "country": "GB", "topic": "work_and_economy", "title": "HSBC" },
+  { "country": "GB", "topic": "work_and_economy", "title": "Unilever" },
+  { "country": "GB", "topic": "work_and_economy", "title": "BP" },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "Rolls-Royce Holdings"
+  },
+  { "country": "GB", "topic": "work_and_economy", "title": "North Sea oil" },
+  { "country": "GB", "topic": "work_and_economy", "title": "Bank of England" },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "London Stock Exchange"
+  },
+  {
+    "country": "GB",
+    "topic": "work_and_economy",
+    "title": "National Health Service"
+  },
+
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Culture of the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Demographics of the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Music of the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Television in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "British literature"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Tourism in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Heathrow Airport"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Gatwick Airport"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "London Underground"
+  },
+  { "country": "GB", "topic": "culture_and_daily_life", "title": "Stonehenge" },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Tower of London"
+  },
+  { "country": "GB", "topic": "culture_and_daily_life", "title": "Big Ben" },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Buckingham Palace"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "British Museum"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Edinburgh Castle"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Transport in the United Kingdom"
+  },
+  {
+    "country": "GB",
+    "topic": "culture_and_daily_life",
+    "title": "Housing in the United Kingdom"
+  },
+
+  { "country": "US", "topic": "food_and_drink", "title": "American cuisine" },
+  {
+    "country": "US",
+    "topic": "food_and_drink",
+    "title": "Fast food in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "food_and_drink",
+    "title": "Barbecue in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "food_and_drink",
+    "title": "Breakfast in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "food_and_drink",
+    "title": "Coffee in the United States"
+  },
+  { "country": "US", "topic": "food_and_drink", "title": "Starbucks" },
+  {
+    "country": "US",
+    "topic": "food_and_drink",
+    "title": "The Hershey Company"
+  },
+  { "country": "US", "topic": "food_and_drink", "title": "McDonald's" },
+  { "country": "US", "topic": "food_and_drink", "title": "Gatorade" },
+  { "country": "US", "topic": "food_and_drink", "title": "Hamburger" },
+  { "country": "US", "topic": "food_and_drink", "title": "Hot dog" },
+  {
+    "country": "US",
+    "topic": "food_and_drink",
+    "title": "Peanut butter and jelly sandwich"
+  },
+  { "country": "US", "topic": "food_and_drink", "title": "Apple pie" },
+  { "country": "US", "topic": "food_and_drink", "title": "Tex-Mex" },
+  { "country": "US", "topic": "food_and_drink", "title": "Coca-Cola" },
+  { "country": "US", "topic": "food_and_drink", "title": "Bourbon whiskey" },
+  { "country": "US", "topic": "food_and_drink", "title": "Dunkin'" },
+  { "country": "US", "topic": "food_and_drink", "title": "Diner" },
+
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "Sports in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "American football"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "Baseball in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "Basketball in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "United States at the Olympics"
+  },
+  { "country": "US", "topic": "sports_and_leisure", "title": "Tailgate party" },
+  { "country": "US", "topic": "sports_and_leisure", "title": "Board game" },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "National Football League"
+  },
+  { "country": "US", "topic": "sports_and_leisure", "title": "Super Bowl" },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "Major League Baseball"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "National Basketball Association"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "Ice hockey in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "College football"
+  },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "National Park Service"
+  },
+  { "country": "US", "topic": "sports_and_leisure", "title": "Central Park" },
+  { "country": "US", "topic": "sports_and_leisure", "title": "Disneyland" },
+  {
+    "country": "US",
+    "topic": "sports_and_leisure",
+    "title": "Video games in the United States"
+  },
+
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Public holidays in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Thanksgiving (United States)"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Christmas in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Independence Day (United States)"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "New Year's Eve"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Marriage in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Religion in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Memorial Day"
+  },
+  { "country": "US", "topic": "holidays_and_traditions", "title": "Labor Day" },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Veterans Day"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Juneteenth"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Martin Luther King Jr. Day"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Trick-or-treating"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Black Friday (shopping)"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Baby shower"
+  },
+  {
+    "country": "US",
+    "topic": "holidays_and_traditions",
+    "title": "Super Bowl Sunday"
+  },
+
+  {
+    "country": "US",
+    "topic": "education",
+    "title": "Education in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "education",
+    "title": "High school in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "education",
+    "title": "Higher education in the United States"
+  },
+  { "country": "US", "topic": "education", "title": "SAT" },
+  { "country": "US", "topic": "education", "title": "ACT (test)" },
+  { "country": "US", "topic": "education", "title": "Prom" },
+  { "country": "US", "topic": "education", "title": "School bus" },
+  {
+    "country": "US",
+    "topic": "education",
+    "title": "Elementary school in the United States"
+  },
+  { "country": "US", "topic": "education", "title": "Middle school" },
+  { "country": "US", "topic": "education", "title": "Ivy League" },
+  { "country": "US", "topic": "education", "title": "Community college" },
+  { "country": "US", "topic": "education", "title": "Advanced Placement" },
+  { "country": "US", "topic": "education", "title": "Homecoming" },
+  {
+    "country": "US",
+    "topic": "education",
+    "title": "Fraternities and sororities"
+  },
+  {
+    "country": "US",
+    "topic": "education",
+    "title": "School uniforms in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "education",
+    "title": "Homeschooling in the United States"
+  },
+
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Economy of the United States"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Working time in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Retirement in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Parental leave in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Transport in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Agriculture in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Minimum wage in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Social Security (United States)"
+  },
+  { "country": "US", "topic": "work_and_economy", "title": "401(k)" },
+  { "country": "US", "topic": "work_and_economy", "title": "Walmart" },
+  { "country": "US", "topic": "work_and_economy", "title": "Apple Inc." },
+  { "country": "US", "topic": "work_and_economy", "title": "Amazon (company)" },
+  { "country": "US", "topic": "work_and_economy", "title": "Microsoft" },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Ford Motor Company"
+  },
+  {
+    "country": "US",
+    "topic": "work_and_economy",
+    "title": "Petroleum in the United States"
+  },
+  { "country": "US", "topic": "work_and_economy", "title": "Silicon Valley" },
+
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Culture of the United States"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Demographics of the United States"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Music of the United States"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Television in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "American literature"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Tourism in the United States"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Hartsfield–Jackson Atlanta International Airport"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "O'Hare International Airport"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Los Angeles International Airport"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Interstate Highway System"
+  },
+  { "country": "US", "topic": "culture_and_daily_life", "title": "Amtrak" },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Statue of Liberty"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Grand Canyon"
+  },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "White House"
+  },
+  { "country": "US", "topic": "culture_and_daily_life", "title": "Hollywood" },
+  { "country": "US", "topic": "culture_and_daily_life", "title": "Suburb" },
+  {
+    "country": "US",
+    "topic": "culture_and_daily_life",
+    "title": "Healthcare in the United States"
+  }
+]
