@@ -1,9 +1,10 @@
-//imports
-require("dotenv").config(); //inject env variable for access-token
-const fs = require("fs"); //file writing object
+// imports
+require("dotenv").config();
+const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 
-//path configuration for corpus generation on respective directory
+// path configuration
 const BASE_KB_DIR = path.join(__dirname, "..", "..", "..", "knowledge_base");
 const seeds = require(path.join(BASE_KB_DIR, "seeds.json"));
 
@@ -15,229 +16,322 @@ const COUNTRY_FOLDERS = {
   US: "us",
 };
 
-//fetches wikipedia api article and returns the wikipedia object
-//data.pages.extract
+// Secciones de ruido / boilerplate al final de artículos de Wikipedia
+const STOP_SECTIONS = new Set([
+  "see also",
+  "references",
+  "sources",
+  "further reading",
+  "external links",
+  "notes",
+  "bibliography",
+  "citations",
+  "gallery",
+]);
+
+// --- 1. FETCHING ---
 const fetchFunction = async (title) => {
   try {
-    //base url for api consultation wikipedia
     const initialUrl = "https://en.wikipedia.org/w/api.php";
-
-    //parameters of the query
     const params = new URLSearchParams({
       action: "query",
       format: "json",
-      prop: "extracts",
+      prop: "extracts|info",
+      inprop: "url",
       explaintext: "1",
       redirects: "1",
       titles: title,
     });
 
-    //final url to fetch
     const finalUrl = `${initialUrl}?${params.toString()}`;
-
-    let options = {
+    const response = await fetch(finalUrl, {
       method: "GET",
       headers: {
         "User-Agent": "CulturalQAProject/1.0 (luisbaza.0519@gmail.com)",
       },
-    };
+    });
 
-    const response = await fetch(finalUrl, options);
-    const data = await response.json();
-    return data;
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} al consultar "${title}"`);
+    }
+
+    return await response.json();
   } catch (error) {
-    console.error("Error:", error);
+    console.error(`Error fetching "${title}":`, error.message);
+    return null;
   }
 };
 
-//method that cleanses the text from [1], {{citations}}, and multiple spaces "a   b"
-const cleanText = (text) => {
+// --- 2. NORMALIZATION & CLEANING ---
+const normalizeText = (text) => {
   return text
-    .replace(/\{\{.*?\}\}/g, "") // borra plantillas como {{cite book}}
-    .replace(/\[.*?\]/g, "") // borra referencias como [1] o [citation needed]
-    .replace(/\s+/g, " ") // convierte múltiples espacios/saltos en 1 solo espacio
+    .normalize("NFC") // Consistencia UTF-8
+    .replace(/\r\n/g, "\n") // Saltos de línea estándar
+    .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, " ") // Caracteres invisibles y non-breaking spaces
+    .replace(/[“”]/g, '"')
+    .replace(/[‘’]/g, "'")
+    .replace(/—|–/g, "-");
+};
+
+const cleanText = (text) => {
+  return normalizeText(text)
+    .replace(/<[^>]*>/g, "") // Remueve etiquetas HTML residuales
+    .replace(/\{\{[\s\S]*?\}\}/g, "") // Borra plantillas {{cite ...}}
+    .replace(/\[\d+\]|\[citation needed\]|\[edit\]|\[note \d+\]/gi, "") // Referencias típicas de Wiki
+    .replace(/\(listen\)/gi, "") // Boilerplate de pronunciación
+    .replace(/[ \t]+/g, " ") // Múltiples espacios/tabs -> 1 espacio
+    .replace(/\n{3,}/g, "\n\n") // Más de 2 saltos -> 2 saltos (conserva párrafos para recursive chunking)
     .trim();
 };
 
-//builds chunks of 300 words at a time and makes sure no info gets lost
-//overlap:50
-const createChunks = (text, maxWords = 300, overlap = 50) => {
-  //text is our text that we want to cut into chunks
-  //maxWords is the maximum amount of words per chunk
-  //is a way of not cutting the chunk at the end of a main idea
+const countWords = (text) => {
+  const trimmed = text.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+};
 
-  const words = text.split(" ");
-  if (words.length <= maxWords) return [text];
+// --- 3. RECURSIVE CHUNKING ---
+const recursiveSplit = (
+  text,
+  maxWords = 300,
+  separators = ["\n\n", "\n", /(?<=[.!?])\s+/, " "],
+) => {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  if (countWords(trimmed) <= maxWords) return [trimmed];
+  if (separators.length === 0) return [trimmed];
 
-  const chunks = [];
-  for (let i = 0; i < words.length; i += maxWords - overlap) {
-    chunks.push(words.slice(i, i + maxWords).join(" "));
-    if (i + maxWords >= words.length) break;
+  const [currentSep, ...nextSeps] = separators;
+  const parts = trimmed
+    .split(currentSep)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (parts.length <= 1) {
+    return recursiveSplit(trimmed, maxWords, nextSeps);
   }
+
+  const joiner = typeof currentSep === "string" ? currentSep : " ";
+  const chunks = [];
+  let current = "";
+
+  for (const part of parts) {
+    const candidate = current ? `${current}${joiner}${part}` : part;
+    if (countWords(candidate) <= maxWords) {
+      current = candidate;
+    } else {
+      if (current) {
+        chunks.push(current);
+        current = "";
+      }
+      if (countWords(part) > maxWords) {
+        chunks.push(...recursiveSplit(part, maxWords, nextSeps));
+      } else {
+        current = part;
+      }
+    }
+  }
+
+  if (current) chunks.push(current);
   return chunks;
 };
 
+const applyOverlap = (chunks, overlapWords = 50) => {
+  if (chunks.length <= 1 || overlapWords <= 0) return chunks;
+
+  const result = [chunks[0]];
+  for (let i = 1; i < chunks.length; i++) {
+    const prevWords = chunks[i - 1].split(/\s+/);
+    const overlap = prevWords.slice(-overlapWords).join(" ");
+    // Evita duplicar si el chunk actual ya empieza con ese texto
+    const merged = chunks[i].startsWith(overlap)
+      ? chunks[i]
+      : `${overlap} ${chunks[i]}`;
+    result.push(merged.trim());
+  }
+  return result;
+};
+
+const createChunks = (text, maxWords = 300, overlapWords = 50) => {
+  const rawChunks = recursiveSplit(text, maxWords);
+  // Para la lectura final en RAG, colapsamos saltos sobrantes a espacio limpio
+  const flattened = rawChunks.map((c) => c.replace(/\s+/g, " ").trim());
+  return applyOverlap(flattened, overlapWords);
+};
+
+// --- 4. QUALITY ASSESSMENT & VALIDATION ---
+const assessQuality = (text) => {
+  const words = countWords(text);
+  const startsClean = /^[A-Z0-9"'(]/.test(text.trim());
+  const endsWithPunctuation = /[.!?]["')]*$/.test(text.trim());
+  const hasLetters = /[a-zA-Z]{3,}/.test(text);
+
+  let score = 0;
+  if (words >= 30) score += 0.35;
+  else if (words >= 15) score += 0.15;
+
+  if (startsClean) score += 0.2;
+  if (endsWithPunctuation) score += 0.25;
+  if (hasLetters) score += 0.2;
+
+  return {
+    quality_score: Number(score.toFixed(2)),
+    has_complete_sentences: startsClean && endsWithPunctuation,
+  };
+};
+
+const hashText = (text) => {
+  return crypto
+    .createHash("sha256")
+    .update(text.toLowerCase().replace(/\s+/g, " ").trim())
+    .digest("hex")
+    .slice(0, 16);
+};
+
+// Control global de deduplicación
 const visitedPages = new Set();
+const seenChunkHashes = new Set();
 
-//main function to execute
+// --- 5. MAIN PIPELINE ---
 const mainFunction = async (seed) => {
-  //restart variables
-
-  let chunkCounter = 1;
-  //{section: "title", text: "abcdefg..."}
-  const sections = [];
-
-  /*REQUIRED VARIABLES*/
-
-  //the whole wikipedia object fetched, with article number, extract, etc.
-  //we need to trim it still
   const data = await fetchFunction(seed.title);
-  if (!data || !data.query) return; // protección por si falla la red
+  if (!data || !data.query || !data.query.pages) return 0;
 
-  //we extract the page from the site from here, its inside "extract"
   const page = Object.values(data.query.pages)[0];
-  if (!page || !page.extract) return;
-  if (visitedPages.has(page.pageid)) return;
+  if (!page || page.missing !== undefined || !page.extract) return 0;
+
+  // Deduplicación a nivel de artículo
+  if (visitedPages.has(page.pageid)) return 0;
   visitedPages.add(page.pageid);
 
-  //web text only
-  const extract = page.extract;
+  const countryName = COUNTRY_FOLDERS[seed.country];
+  if (!countryName) {
+    console.warn(`Unknown country code: ${seed.country}`);
+    return 0;
+  }
 
-  //array that contains lines of the extract divided by "Enters"
-  const lines = extract.split("\n");
-
-  //filter array so that we can recognize skippable sections
-  const stopSections = [
-    "see also",
-    "references",
-    "sources",
-    "further reading",
-    "external links",
-    "notes",
-  ];
-
-  //we will save the current clean lines in currentLines.
-  //this represents our cleansed text ready to feed RAG
-  let currentLines = "";
-
-  //represents the title of the following text
-  //initiaized as introduction since there's not an initial title at the beginning
+  // Parsing de secciones respetando jerarquía (== y ===)
+  const lines = normalizeText(page.extract).split("\n");
+  const sections = [];
+  let currentLines = [];
   let currentTitle = "introduction";
 
-  //for loop to analyze each of the lines of our extracted page
-  //e.g. wikipedia
-  for (const line of lines) {
-    //we clean the line, if its not empty > we analyze it
-    const cleanLine = line.trim();
-    if (!cleanLine) continue;
-
-    //if its a title we save it
-    //and we begin a new section
-    if (cleanLine.startsWith("==") && cleanLine.endsWith("==")) {
-      if (currentLines.trim()) {
-        //it is a new section, we save what we had previously
-        sections.push({
-          section: currentTitle,
-          text: cleanText(currentLines),
-        });
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      // Mantiene separación de párrafos para recursive chunking
+      if (currentLines.length && currentLines[currentLines.length - 1] !== "") {
+        currentLines.push("");
       }
-
-      //we remove the "===" characters
-      let cleanTitle = cleanLine.replaceAll("=", "").trim().toLowerCase();
-
-      //we check whether it is something like
-      //reference, see also, further reading.. which is trash
-      if (stopSections.includes(cleanTitle)) {
-        currentLines = "";
-        break;
-      }
-
-      //change the title and clean the section
-      currentTitle = cleanTitle;
-      currentLines = "";
-
       continue;
     }
 
-    //if it passed the filter and its not a title we save it
-    //as cleansed text in our variable currentLines
-    currentLines = currentLines + " " + cleanLine;
+    const headingMatch = line.match(/^(=+)\s*(.*?)\s*\1$/);
+    if (headingMatch) {
+      if (currentLines.join("\n").trim()) {
+        sections.push({
+          section: currentTitle,
+          text: cleanText(currentLines.join("\n")),
+        });
+      }
+
+      const cleanTitle = headingMatch[2].trim().toLowerCase();
+      if (STOP_SECTIONS.has(cleanTitle)) {
+        currentLines = [];
+        break;
+      }
+
+      currentTitle = cleanTitle || "untitled_section";
+      currentLines = [];
+      continue;
+    }
+
+    currentLines.push(line);
   }
 
-  if (currentLines.trim()) {
-    //if we had some text at the end after we save it if its valid text
+  if (currentLines.join("\n").trim()) {
     sections.push({
       section: currentTitle,
-      text: cleanText(currentLines),
+      text: cleanText(currentLines.join("\n")),
     });
   }
 
-  const slug = seed.title.toLowerCase().replace(/[^a-z0-9]+/g, "_");
-  // "Chinese cuisine" -> "chinese_cuisine"
+  const slug = page.title.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+  const outputFilePath = path.join(BASE_KB_DIR, countryName, "corpus.jsonl");
+  const fetchedAt = new Date().toISOString();
 
-  //generate objects for the JSONL file for each of the index of the sections array
+  let docChunkCounter = 0;
+
   for (const sec of sections) {
-    if (sec.text.split(" ").length < 20) continue;
+    // Validación: descartar secciones vacías o muy cortas
+    if (!sec.text || countWords(sec.text) < 20) continue;
 
-    const chunks = createChunks(sec.text);
+    const chunks = createChunks(sec.text, 300, 50);
 
-    for (const chunk of chunks) {
+    for (let i = 0; i < chunks.length; i++) {
+      const chunkText = chunks[i];
+      const wordCount = countWords(chunkText);
+
+      // Validación de contenido mínimo
+      if (wordCount < 15) continue;
+
+      // Deduplicación a nivel de chunk
+      const contentHash = hashText(chunkText);
+      if (seenChunkHashes.has(contentHash)) continue;
+      seenChunkHashes.add(contentHash);
+
+      const { quality_score, has_complete_sentences } =
+        assessQuality(chunkText);
+
+      // Enriquecimiento de metadata para RAG / Qdrant
       const record = {
-        id: `${seed.country}_wiki_${slug}_${String(chunkCounter).padStart(3, "0")}`,
-        country: `${seed.country}`,
-        topic: `${seed.topic}`,
+        id: `${seed.country}_wiki_${slug}_${String(docChunkCounter + 1).padStart(3, "0")}`,
+        chunk_index: docChunkCounter,
+        section_chunk_index: i,
+        total_chunks_in_section: chunks.length,
+        word_count: wordCount,
+        char_count: chunkText.length,
+        country: seed.country,
+        category: seed.topic,
+        topic: seed.topic,
         source: "wikipedia",
-        title: `${seed.title}`,
+        language: "en",
+        title: `${page.title} - ${sec.section}`, // Título enriquecido con la sección
+        article_title: page.title,
         section: sec.section,
-        text: chunk,
+        url: page.fullurl || `https://en.wikipedia.org/?curid=${page.pageid}`,
+        page_id: page.pageid,
+        fetched_at: fetchedAt,
+        quality_score,
+        has_complete_sentences,
+        content_hash: contentHash,
+        text: chunkText,
       };
 
-      //define path
-      /*
-      const COUNTRY_FOLDERS = {
-          CN: "china",
-          IR: "iran",
-          GB: "uk",
-          US: "us",
-        };
-       */
-      const countryName = COUNTRY_FOLDERS[seed.country];
-      if (!countryName) {
-        console.warn(`Unknown country code: ${seed.country}`);
-        return;
-      }
-
-      const outputFilePath = path.join(
-        BASE_KB_DIR,
-        countryName,
-        "corpus.jsonl",
-      );
-
       fs.appendFileSync(outputFilePath, JSON.stringify(record) + "\n", "utf8");
-      chunkCounter++;
+      docChunkCounter++;
     }
   }
 
-  console.log("Chunks counted: " + chunkCounter);
+  console.log(`[${seed.country}] "${page.title}" -> ${docChunkCounter} chunks`);
+  return docChunkCounter;
 };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const run = async () => {
-  //reset all of the files of the folders so that information
-  //does not duplicate with the one of past articles
   for (const folder of Object.values(COUNTRY_FOLDERS)) {
     const dirPath = path.join(BASE_KB_DIR, folder);
-    fs.mkdirSync(dirPath, { recursive: true }); // ensures the folder exists
+    fs.mkdirSync(dirPath, { recursive: true });
     fs.writeFileSync(path.join(dirPath, "corpus.jsonl"), "", "utf8");
   }
 
+  let totalChunks = 0;
   for (const seed of seeds) {
-    await mainFunction(seed);
+    totalChunks += await mainFunction(seed);
     await sleep(300);
   }
 
-  console.log("generated corpus successfully!");
+  console.log(`Generated corpus successfully! Total chunks: ${totalChunks}`);
 };
 
 run();
